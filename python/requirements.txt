@@ -1,0 +1,6 @@
+# Vision pipeline (python/main.py)
+# torch is installed automatically as a dependency of ultralytics.
+ultralytics
+opencv-python
+numpy
+requests

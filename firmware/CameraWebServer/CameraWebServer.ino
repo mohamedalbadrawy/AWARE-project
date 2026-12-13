@@ -3,13 +3,21 @@
 //  مشروع: AI-Driven Smart Traffic Management System
 //
 //  Endpoints:
-//  http://192.168.137.101/capture     ← صورة واحدة (للتأكد)
-//  http://192.168.137.101:81/stream   ← MJPEG stream (لـ Python)
+//  http://192.168.1.101/capture     ← صورة واحدة (للتأكد)
+//  http://192.168.1.101:81/stream   ← MJPEG stream (لـ Python)
 // ============================================================
 
 #include <Arduino.h>
 #include "esp_camera.h"
 #include <WiFi.h>
+
+// Wi-Fi name/password and network settings live in secrets.h (NOT in git).
+// Copy secrets.h.example to secrets.h in this folder and fill it in.
+#if __has_include("secrets.h")
+#include "secrets.h"
+#else
+#error "Missing secrets.h - copy secrets.h.example to secrets.h and fill in your Wi-Fi settings"
+#endif
 
 #define CAMERA_MODEL_AI_THINKER
 #include "camera_pins.h"
@@ -18,15 +26,10 @@
 //  ⚙️ إعدادات الكاميرا الأولى
 // ============================================================
 const char* CAM_ID = "cam1";                     // ← "cam1" للكاميرا الأولى
-IPAddress STATIC_IP (192, 168, 137, 101);        // ← IP الكاميرا الأولى
+IPAddress STATIC_IP (192, 168, 1, 101);          // ← IP الكاميرا الأولى (الكاميرا التانية: 102)
 #define USE_VGA                                  // ← جودة VGA (640x480)
 // ============================================================
-
-const char*  WIFI_SSID     = "hamo";
-const char*  WIFI_PASSWORD = "123456789";
-IPAddress    GATEWAY       (192, 168, 137,   1);
-IPAddress    SUBNET        (255, 255, 255, 0);
-IPAddress    DNS           (8,   8,   8,   8);
+// WIFI_SSID / WIFI_PASSWORD / GATEWAY / SUBNET / DNS come from secrets.h
 
 const unsigned long WIFI_TIMEOUT_MS = 15000;
 const unsigned long WIFI_CHECK_MS   =  5000;
