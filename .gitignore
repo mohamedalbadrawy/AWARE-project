@@ -1,0 +1,22 @@
+# Secrets - never commit
+secrets.h
+.env
+*.env
+
+# Runtime output
+python/dataset/
+dataset/
+runs/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*_ncnn_model/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
